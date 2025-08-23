@@ -13,17 +13,6 @@ public static class ServiceCollectionExtensions
         this IServiceCollection services, 
         IConfiguration configuration)
     {
-        // Configurar Entity Framework
-        services.AddDbContext<ApplicationSagaDbContext>(options =>
-            options.UseSqlServer(
-                configuration.GetConnectionString("DefaultConnection"),
-                x =>
-                {
-                    x.MigrationsHistoryTable("__EFMigrationsHistory", "saga");
-                    x.EnableRetryOnFailure(3, TimeSpan.FromSeconds(30), null);
-                    x.CommandTimeout(120);
-                }));
-
         services.AddDbContext<ApplicationDbContext>(options =>
             options.UseSqlServer(
                 configuration.GetConnectionString("DefaultConnection"),

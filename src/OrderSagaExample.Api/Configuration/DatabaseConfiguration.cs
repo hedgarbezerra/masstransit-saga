@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using OrderSagaExample.Core.Data;
 using OrderSagaExample.Infrastructure.Data;
 
 namespace OrderSagaExample.Api.Configuration;

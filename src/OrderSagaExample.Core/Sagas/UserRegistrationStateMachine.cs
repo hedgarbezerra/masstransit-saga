@@ -14,6 +14,7 @@ public class UserRegistrationStateMachine : MassTransitStateMachine<UserRegistra
         State(() => AwaitingUserCreation);
         State(() => AwaitingWelcomeEmail);
         State(() => AwaitingWelcomeOffer);
+        State(() => UserCreationFailed);
         State(() => EmailFailed);
         State(() => OfferFailed);
         State(() => Completed);
@@ -25,6 +26,7 @@ public class UserRegistrationStateMachine : MassTransitStateMachine<UserRegistra
             x.InsertOnInitial = true;
         });
         Event(() => UserCreatedEvent, x => x.CorrelateById(context => context.Message.CorrelationId));
+        Event(() => UserCreationFailedEvent, x => x.CorrelateById(context => context.Message.CorrelationId));
         Event(() => WelcomeEmailSentEvent, x => x.CorrelateById(context => context.Message.CorrelationId));
         Event(() => WelcomeEmailFailedEvent, x => x.CorrelateById(context => context.Message.CorrelationId));
         Event(() => WelcomeOfferCreatedEvent, x => x.CorrelateById(context => context.Message.CorrelationId));
@@ -54,7 +56,15 @@ public class UserRegistrationStateMachine : MassTransitStateMachine<UserRegistra
                     context.Message.Email,
                     UserName = context.Saga.UserName
                 }))
-                .TransitionTo(AwaitingWelcomeEmail));
+                .TransitionTo(AwaitingWelcomeEmail),
+            
+            When(UserCreationFailedEvent)
+                .Then(context =>
+                {
+                    context.Saga.FailureReason = context.Message.Reason;
+                    context.Saga.CompletedAt = DateTime.UtcNow;
+                })
+                .TransitionTo(UserCreationFailed));
 
                 // Aguardando envio do email de boas-vindas
         During(AwaitingWelcomeEmail,
@@ -97,6 +107,7 @@ public class UserRegistrationStateMachine : MassTransitStateMachine<UserRegistra
     public State AwaitingUserCreation { get; private set; }
     public State AwaitingWelcomeEmail { get; private set; }
     public State AwaitingWelcomeOffer { get; private set; }
+    public State UserCreationFailed { get; private set; }
     public State EmailFailed { get; private set; }
     public State OfferFailed { get; private set; }
     public State Completed { get; private set; }
@@ -104,6 +115,7 @@ public class UserRegistrationStateMachine : MassTransitStateMachine<UserRegistra
     // Eventos
     public Event<UserRegistrationInitiated> UserRegistrationInitiatedEvent { get; private set; }
     public Event<UserCreated> UserCreatedEvent { get; private set; }
+    public Event<UserCreationFailed> UserCreationFailedEvent { get; private set; }
     public Event<WelcomeEmailSent> WelcomeEmailSentEvent { get; private set; }
     public Event<WelcomeEmailFailed> WelcomeEmailFailedEvent { get; private set; }
     public Event<WelcomeOfferCreated> WelcomeOfferCreatedEvent { get; private set; }

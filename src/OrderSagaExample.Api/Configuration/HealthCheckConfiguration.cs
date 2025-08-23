@@ -1,4 +1,6 @@
 using Microsoft.Extensions.Diagnostics.HealthChecks;
+using OrderSagaExample.Core.Data;
+using OrderSagaExample.Infrastructure.Data;
 
 namespace OrderSagaExample.Api.Configuration;
 
@@ -22,11 +24,11 @@ public static class HealthCheckConfiguration
                 failureStatus: HealthStatus.Degraded,
                 timeout: TimeSpan.FromSeconds(30),
                 tags: new[] { "messaging", "rabbitmq", "ready" })
-            .AddDbContextCheck<OrderSagaExample.Infrastructure.Data.ApplicationSagaDbContext>(
+            .AddDbContextCheck<ApplicationSagaDbContext>(
                 "saga-db-context",
                 failureStatus: HealthStatus.Degraded,
                 tags: new[] { "database", "efcore", "saga" })
-            .AddDbContextCheck<OrderSagaExample.Infrastructure.Data.ApplicationDbContext>(
+            .AddDbContextCheck<ApplicationDbContext>(
                 "application-db-context",
                 failureStatus: HealthStatus.Degraded,
                 tags: new[] { "database", "efcore", "identity" });

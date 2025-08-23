@@ -53,7 +53,7 @@ public class UserRegistrationConsumer : IConsumer<UserRegistrationInitiated>
                 return;
             }
 
-            var userId = Guid.NewGuid().ToString();
+            var userId = user.Id;
 
             _sagaLogger.LogSagaEvent("UserRegistration", correlationId, "UserCreated", new { UserId = userId });
 

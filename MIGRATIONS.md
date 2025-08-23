@@ -35,7 +35,7 @@ src/OrderSagaExample.Infrastructure/Migrations/
 cd src/OrderSagaExample.Infrastructure
 
 # Gerar nova migration para SagaDbContext
-dotnet ef migrations add NomeDaMigration --context SagaDbContext --output-dir Migrations/Saga
+dotnet ef migrations add DefinicaoInicialSchema --context ApplicationSagaDbContext --output-dir Migrations/Saga --project .\src\OrderSagaExample.Core\ --startup-project .\src\OrderSagaExample.Api\
 ```
 
 **Exemplos:**
