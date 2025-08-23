@@ -17,6 +17,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OrderSagaExample.Common", "
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OrderSagaExample.Api", "src\OrderSagaExample.Api\OrderSagaExample.Api.csproj", "{5AD724F2-5233-434E-948F-A890295FBE99}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OrderSagaExample.ConsoleSagaDemo", "src\OrderSagaExample.ConsoleSagaDemo\OrderSagaExample.ConsoleSagaDemo.csproj", "{6AD724F2-5233-434E-948F-A890295FBE99}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -31,5 +33,9 @@ Global
 		{5AD724F2-5233-434E-948F-A890295FBE99}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{5AD724F2-5233-434E-948F-A890295FBE99}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{5AD724F2-5233-434E-948F-A890295FBE99}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6AD724F2-5233-434E-948F-A890295FBE99}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6AD724F2-5233-434E-948F-A890295FBE99}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6AD724F2-5233-434E-948F-A890295FBE99}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6AD724F2-5233-434E-948F-A890295FBE99}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal
