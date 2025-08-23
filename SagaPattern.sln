@@ -1,0 +1,35 @@
+﻿Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OrderSagaExample.Core", "src\OrderSagaExample.Core\OrderSagaExample.Core.csproj", "{00000000-0000-0000-0000-000000000000}"
+EndProject
+
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OrderSagaExample.Infrastructure", "src\OrderSagaExample.Infrastructure\OrderSagaExample.Infrastructure.csproj", "{00000000-0000-0000-0000-000000000000}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "files", "files", "{B78D636D-BFB5-4776-BAD2-A8F4243C2982}"
+	ProjectSection(SolutionItems) = preProject
+		docker-compose.yml = docker-compose.yml
+		README.md = README.md
+	EndProjectSection
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OrderSagaExample.Common", "src\OrderSagaExample.Common\OrderSagaExample.Common.csproj", "{46BBD839-C0A3-42A2-8EF1-4ECE9514C9CE}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OrderSagaExample.Api", "src\OrderSagaExample.Api\OrderSagaExample.Api.csproj", "{5AD724F2-5233-434E-948F-A890295FBE99}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{46BBD839-C0A3-42A2-8EF1-4ECE9514C9CE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{46BBD839-C0A3-42A2-8EF1-4ECE9514C9CE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{46BBD839-C0A3-42A2-8EF1-4ECE9514C9CE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{46BBD839-C0A3-42A2-8EF1-4ECE9514C9CE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5AD724F2-5233-434E-948F-A890295FBE99}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5AD724F2-5233-434E-948F-A890295FBE99}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5AD724F2-5233-434E-948F-A890295FBE99}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5AD724F2-5233-434E-948F-A890295FBE99}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
