@@ -53,12 +53,8 @@ public class OfferStateMachine : MassTransitStateMachine<OfferState>
                     context.Saga.UpdatedAt = DateTime.UtcNow;
                 })
                 .TransitionTo(Expired),
-            
             When(OfferAppliedToOrderEvent)
-                .Then(context =>
-                {
-                    context.Saga.UpdatedAt = DateTime.UtcNow;
-                }));
+                .Then(context => { context.Saga.UpdatedAt = DateTime.UtcNow; }));
     }
 
     public State Created { get; private set; }

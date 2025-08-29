@@ -1,0 +1,19 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+    <ItemGroup>
+        <PackageReference Include="MassTransit" Version="$(MassTransitVersion)"/>
+        <PackageReference Include="MassTransit.EntityFrameworkCore" Version="$(MassTransitVersion)"/>
+        <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="$(MicrosoftAspNetCoreIdentityEntityFrameworkCoreVersion)"/>
+        <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="$(NpgsqlEntityFrameworkCorePostgreSQLVersion)"/>
+        <PackageReference Include="Microsoft.Extensions.Configuration" Version="$(MicrosoftExtensionsConfigurationVersion)"/>
+        <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="$(MicrosoftExtensionsDependencyInjectionVersion)"/>
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\Common\SagaPattern.Users.Common.csproj"/>
+        <ProjectReference Include="..\Core\SagaPattern.Users.Core.csproj"/>
+        <ProjectReference Include="..\..\Shared\Common\SagaPattern.Shared.Common.csproj"/>
+        <ProjectReference Include="..\..\Shared\Infrastructure\SagaPattern.Shared.Infrastructure.csproj"/>
+    </ItemGroup>
+
+</Project>

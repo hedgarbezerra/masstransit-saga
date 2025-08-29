@@ -1,0 +1,42 @@
+<Project>
+    <PropertyGroup Condition="$(MSBuildProjectName.EndsWith('.Tests'))">
+        <CollectCoverage>true</CollectCoverage>
+        <CoverletOutputFormat>opencover</CoverletOutputFormat>
+        <CoverletOutput>$(MSBuildProjectDirectory)\TestResults\</CoverletOutput>
+        <MergeWith>$(MSBuildProjectDirectory)\TestResults\coverage.opencover.xml</MergeWith>
+    </PropertyGroup>
+    <PropertyGroup Condition="$(MSBuildProjectName.EndsWith('.Api'))">
+        <AspNetCoreHostingModel>InProcess</AspNetCoreHostingModel>
+    </PropertyGroup>
+
+    <!-- Configurações para projetos de infraestrutura -->
+    <PropertyGroup Condition="$(MSBuildProjectName.EndsWith('.Infrastructure'))">
+        <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    </PropertyGroup>
+
+    <!-- Configurações para projetos de apresentação -->
+    <PropertyGroup Condition="$(MSBuildProjectName.EndsWith('.Presentation'))">
+        <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    </PropertyGroup>
+
+    <!-- Configurações para projetos de console -->
+    <PropertyGroup Condition="$(MSBuildProjectName.EndsWith('.Console'))">
+        <OutputType>Exe</OutputType>
+        <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    </PropertyGroup>
+    <!-- Configurações específicas para projetos de teste -->
+    <ItemGroup Condition="$(MSBuildProjectName.EndsWith('.Tests'))">
+        <PackageReference Include="coverlet.collector" Version="6.0.0">
+            <PrivateAssets>all</PrivateAssets>
+            <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+        </PackageReference>
+    </ItemGroup>
+
+    <!-- Configurações para projetos que usam Entity Framework -->
+    <ItemGroup Condition="$(MSBuildProjectName.Contains('Core')) Or $(MSBuildProjectName.Contains('Infrastructure'))">
+        <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="$(MicrosoftEntityFrameworkCoreVersion)">
+            <PrivateAssets>all</PrivateAssets>
+            <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+        </PackageReference>
+    </ItemGroup>
+</Project>

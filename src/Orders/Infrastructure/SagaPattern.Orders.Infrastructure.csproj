@@ -1,0 +1,17 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+    <ItemGroup>
+        <PackageReference Include="MassTransit" Version="$(MassTransitVersion)"/>
+        <PackageReference Include="MassTransit.EntityFrameworkCore" Version="$(MassTransitVersion)"/>
+        <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="$(MicrosoftAspNetCoreIdentityEntityFrameworkCoreVersion)"/>
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\Common\SagaPattern.Orders.Common.csproj"/>
+        <ProjectReference Include="..\Core\SagaPattern.Orders.Core.csproj"/>
+        <ProjectReference Include="..\..\OrderSagaExample.Common\OrderSagaExample.Common.csproj"/>
+        <ProjectReference Include="..\..\Shared\Common\SagaPattern.Shared.Common.csproj"/>
+        <ProjectReference Include="..\..\OrderSagaExample.Core\OrderSagaExample.Core.csproj"/>
+    </ItemGroup>
+
+</Project>

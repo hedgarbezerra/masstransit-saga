@@ -10,28 +10,22 @@ public class UserCreationStep : ISagaStep
     public async Task<bool> ExecuteAsync(UserRegistrationSagaState state)
     {
         Console.WriteLine($"🔄 Executando passo: {StepName}");
-        
+
         try
         {
             // Simular criação do usuário
             await Task.Delay(1000);
-            
+
             // Simular validação de email duplicado
-            if (state.Email.Contains("duplicate"))
-            {
-                throw new InvalidOperationException("Email já existe no sistema");
-            }
-            
+            if (state.Email.Contains("duplicate")) throw new InvalidOperationException("Email já existe no sistema");
+
             // Simular validação de senha fraca
-            if (state.UserName.Contains("weak"))
-            {
-                throw new InvalidOperationException("Senha muito fraca");
-            }
-            
+            if (state.UserName.Contains("weak")) throw new InvalidOperationException("Senha muito fraca");
+
             state.UserId = Guid.NewGuid().ToString();
             state.Status = UserRegistrationSagaStatus.AwaitingWelcomeEmail;
             state.CompletedSteps.Add(StepName);
-            
+
             Console.WriteLine($"✅ Passo {StepName} executado com sucesso. UserId: {state.UserId}");
             return true;
         }
@@ -40,7 +34,7 @@ public class UserCreationStep : ISagaStep
             state.FailureReason = ex.Message;
             state.Status = UserRegistrationSagaStatus.UserCreationFailed;
             state.FailedSteps.Add(StepName);
-            
+
             Console.WriteLine($"❌ Falha no passo {StepName}: {ex.Message}");
             return false;
         }
@@ -49,15 +43,15 @@ public class UserCreationStep : ISagaStep
     public async Task<bool> CompensateAsync(UserRegistrationSagaState state)
     {
         Console.WriteLine($"🔄 Compensando passo: {StepName}");
-        
+
         try
         {
             // Simular compensação (ex: remover usuário criado)
             await Task.Delay(500);
-            
+
             state.UserId = string.Empty;
             state.CompletedSteps.Remove(StepName);
-            
+
             Console.WriteLine($"✅ Compensação do passo {StepName} executada com sucesso");
             return true;
         }

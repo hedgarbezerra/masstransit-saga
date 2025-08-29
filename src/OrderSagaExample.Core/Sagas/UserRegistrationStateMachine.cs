@@ -1,6 +1,6 @@
 using MassTransit;
-using OrderSagaExample.Common.Events;
 using OrderSagaExample.Common.Commands;
+using OrderSagaExample.Common.Events;
 
 namespace OrderSagaExample.Core.Sagas;
 
@@ -32,7 +32,7 @@ public class UserRegistrationStateMachine : MassTransitStateMachine<UserRegistra
         Event(() => WelcomeOfferCreatedEvent, x => x.CorrelateById(context => context.Message.CorrelationId));
         Event(() => WelcomeOfferCreationFailedEvent, x => x.CorrelateById(context => context.Message.CorrelationId));
 
-                // Estado inicial
+        // Estado inicial
         Initially(
             When(UserRegistrationInitiatedEvent)
                 .Then(context =>
@@ -43,21 +43,17 @@ public class UserRegistrationStateMachine : MassTransitStateMachine<UserRegistra
                 })
                 .TransitionTo(AwaitingUserCreation));
 
-                // Aguardando criação do usuário
+        // Aguardando criação do usuário
         During(AwaitingUserCreation,
             When(UserCreatedEvent)
-                .Then(context =>
-                {
-                    context.Saga.UserId = context.Message.UserId;
-                })
+                .Then(context => { context.Saga.UserId = context.Message.UserId; })
                 .PublishAsync(context => context.Init<SendWelcomeEmail>(new
                 {
                     context.Message.CorrelationId,
                     context.Message.Email,
-                    UserName = context.Saga.UserName
+                    context.Saga.UserName
                 }))
                 .TransitionTo(AwaitingWelcomeEmail),
-            
             When(UserCreationFailedEvent)
                 .Then(context =>
                 {
@@ -66,19 +62,15 @@ public class UserRegistrationStateMachine : MassTransitStateMachine<UserRegistra
                 })
                 .TransitionTo(UserCreationFailed));
 
-                // Aguardando envio do email de boas-vindas
+        // Aguardando envio do email de boas-vindas
         During(AwaitingWelcomeEmail,
             When(WelcomeEmailSentEvent)
                 .TransitionTo(AwaitingWelcomeOffer),
-            
             When(WelcomeEmailFailedEvent)
-                .Then(context =>
-                {
-                    context.Saga.FailureReason = context.Message.Reason;
-                })
+                .Then(context => { context.Saga.FailureReason = context.Message.Reason; })
                 .TransitionTo(EmailFailed));
 
-                // Aguardando criação da oferta de boas-vindas
+        // Aguardando criação da oferta de boas-vindas
         During(AwaitingWelcomeOffer,
             When(WelcomeOfferCreatedEvent)
                 .Then(context =>
@@ -87,15 +79,11 @@ public class UserRegistrationStateMachine : MassTransitStateMachine<UserRegistra
                     context.Saga.CompletedAt = DateTime.UtcNow;
                 })
                 .TransitionTo(Completed),
+            When(WelcomeOfferCreationFailedEvent)
+                .Then(context => { context.Saga.FailureReason = context.Message.Reason; })
+                .TransitionTo(OfferFailed));
 
-        When(WelcomeOfferCreationFailedEvent)
-            .Then(context =>
-            {
-                context.Saga.FailureReason = context.Message.Reason;
-            })
-            .TransitionTo(OfferFailed));
-
-                // Estados de falha
+        // Estados de falha
         During(EmailFailed,
             When(WelcomeOfferCreationFailedEvent)
                 .TransitionTo(AwaitingWelcomeOffer));

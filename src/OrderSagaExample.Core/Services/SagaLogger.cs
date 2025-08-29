@@ -1,7 +1,7 @@
-using Microsoft.Extensions.Logging;
 using System.Text.Json;
+using Microsoft.Extensions.Logging;
 
-namespace OrderSagaExample.Core.Services;
+namespace OrderSagaExample.Core.Implementations;
 
 public class SagaLogger : ISagaLogger
 {
@@ -12,12 +12,13 @@ public class SagaLogger : ISagaLogger
         _logger = logger;
     }
 
-    public void LogSagaEvent<TEvent>(string sagaType, Guid correlationId, string eventName, TEvent? eventData = default, string? message = null)
+    public void LogSagaEvent<TEvent>(string sagaType, Guid correlationId, string eventName, TEvent? eventData = default,
+        string? message = null)
     {
         var logMessage = $"SAGA_EVENT | {sagaType} | {correlationId} | {eventName}";
         if (!string.IsNullOrEmpty(message))
             logMessage += $" | {message}";
-        
+
         if (eventData != null)
         {
             var eventJson = JsonSerializer.Serialize(eventData, new JsonSerializerOptions { WriteIndented = false });
@@ -27,7 +28,8 @@ public class SagaLogger : ISagaLogger
         _logger.LogInformation(logMessage);
     }
 
-    public void LogSagaStateChange(string sagaType, Guid correlationId, string fromState, string toState, string? reason = null)
+    public void LogSagaStateChange(string sagaType, Guid correlationId, string fromState, string toState,
+        string? reason = null)
     {
         var logMessage = $"SAGA_STATE_CHANGE | {sagaType} | {correlationId} | {fromState} -> {toState}";
         if (!string.IsNullOrEmpty(reason))
@@ -36,13 +38,15 @@ public class SagaLogger : ISagaLogger
         _logger.LogInformation(logMessage);
     }
 
-    public void LogSagaCommand<TCommand>(string sagaType, Guid correlationId, string commandName, TCommand? commandData = default)
+    public void LogSagaCommand<TCommand>(string sagaType, Guid correlationId, string commandName,
+        TCommand? commandData = default)
     {
         var logMessage = $"SAGA_COMMAND | {sagaType} | {correlationId} | {commandName}";
-        
+
         if (commandData != null)
         {
-            var commandJson = JsonSerializer.Serialize(commandData, new JsonSerializerOptions { WriteIndented = false });
+            var commandJson =
+                JsonSerializer.Serialize(commandData, new JsonSerializerOptions { WriteIndented = false });
             logMessage += $" | Data: {commandJson}";
         }
 
@@ -52,18 +56,15 @@ public class SagaLogger : ISagaLogger
     public void LogSagaError(string sagaType, Guid correlationId, string error, Exception? exception = null)
     {
         var logMessage = $"SAGA_ERROR | {sagaType} | {correlationId} | {error}";
-        
+
         if (exception != null)
-        {
             _logger.LogError(exception, logMessage);
-        }
         else
-        {
             _logger.LogError(logMessage);
-        }
     }
 
-    public void LogSagaCompensation(string sagaType, Guid correlationId, string compensationAction, string? reason = null)
+    public void LogSagaCompensation(string sagaType, Guid correlationId, string compensationAction,
+        string? reason = null)
     {
         var logMessage = $"SAGA_COMPENSATION | {sagaType} | {correlationId} | {compensationAction}";
         if (!string.IsNullOrEmpty(reason))

@@ -2,8 +2,10 @@ namespace OrderSagaExample.Common.Events;
 
 public record UserRegistrationInitiated
 {
-    public UserRegistrationInitiated() { }
-    
+    public UserRegistrationInitiated()
+    {
+    }
+
     public UserRegistrationInitiated(Guid correlationId, string email, string userName, string password)
     {
         CorrelationId = correlationId;
@@ -20,8 +22,10 @@ public record UserRegistrationInitiated
 
 public record UserCreated
 {
-    public UserCreated() { }
-    
+    public UserCreated()
+    {
+    }
+
     public UserCreated(Guid correlationId, string userId, string email)
     {
         CorrelationId = correlationId;
@@ -36,8 +40,10 @@ public record UserCreated
 
 public record UserCreationFailed
 {
-    public UserCreationFailed() { }
-    
+    public UserCreationFailed()
+    {
+    }
+
     public UserCreationFailed(Guid correlationId, string email, string reason)
     {
         CorrelationId = correlationId;
@@ -52,8 +58,10 @@ public record UserCreationFailed
 
 public record WelcomeEmailSent
 {
-    public WelcomeEmailSent() { }
-    
+    public WelcomeEmailSent()
+    {
+    }
+
     public WelcomeEmailSent(Guid correlationId, string email)
     {
         CorrelationId = correlationId;
@@ -66,8 +74,10 @@ public record WelcomeEmailSent
 
 public record WelcomeEmailFailed
 {
-    public WelcomeEmailFailed() { }
-    
+    public WelcomeEmailFailed()
+    {
+    }
+
     public WelcomeEmailFailed(Guid correlationId, string email, string reason)
     {
         CorrelationId = correlationId;
@@ -82,8 +92,10 @@ public record WelcomeEmailFailed
 
 public record WelcomeOfferCreated
 {
-    public WelcomeOfferCreated() { }
-    
+    public WelcomeOfferCreated()
+    {
+    }
+
     public WelcomeOfferCreated(Guid correlationId, Guid offerId, decimal discountPercentage)
     {
         CorrelationId = correlationId;
@@ -98,8 +110,10 @@ public record WelcomeOfferCreated
 
 public record WelcomeOfferCreationFailed
 {
-    public WelcomeOfferCreationFailed() { }
-    
+    public WelcomeOfferCreationFailed()
+    {
+    }
+
     public WelcomeOfferCreationFailed(Guid correlationId, string reason)
     {
         CorrelationId = correlationId;

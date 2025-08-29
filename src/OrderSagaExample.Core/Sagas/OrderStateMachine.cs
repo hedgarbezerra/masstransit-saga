@@ -6,29 +6,11 @@ namespace OrderSagaExample.Core.Sagas;
 
 public class OrderStateMachine : MassTransitStateMachine<OrderState>
 {
-    // States
-    public State SubmittingOrder { get; private set; } = null!;
-    public State ReservingInventory { get; private set; } = null!;
-    public State ProcessingPayment { get; private set; } = null!;
-    public State CreatingOrder { get; private set; } = null!;
-    public State Completed { get; private set; } = null!;
-    public State Failed { get; private set; } = null!;
-    public State Compensating { get; private set; } = null!;
-
-    // Events
-    public Event<OrderSubmitted> OrderSubmitted { get; private set; } = null!;
-    public Event<InventoryReserved> InventoryReserved { get; private set; } = null!;
-    public Event<InventoryReservationFailed> InventoryReservationFailed { get; private set; } = null!;
-    public Event<PaymentProcessed> PaymentProcessed { get; private set; } = null!;
-    public Event<PaymentFailed> PaymentFailed { get; private set; } = null!;
-    public Event<OrderCreated> OrderCreated { get; private set; } = null!;
-    public Event<OrderCreationFailed> OrderCreationFailed { get; private set; } = null!;
-
     public OrderStateMachine()
     {
         // Configurar correlação
         InstanceState(x => x.CurrentState);
-        
+
         // Configurar estados
         State(() => SubmittingOrder);
         State(() => ReservingInventory);
@@ -37,7 +19,7 @@ public class OrderStateMachine : MassTransitStateMachine<OrderState>
         State(() => Completed);
         State(() => Failed);
         State(() => Compensating);
-        
+
         Event(() => OrderSubmitted, x =>
         {
             x.CorrelateById(context => context.Message.CorrelationId);
@@ -63,8 +45,7 @@ public class OrderStateMachine : MassTransitStateMachine<OrderState>
                 })
                 .PublishAsync(context => context.Init<ReserveInventory>(new
                 {
-                    CorrelationId = context.Saga.CorrelationId,
-                    ProductIds = context.Message.ProductIds
+                    context.Saga.CorrelationId, context.Message.ProductIds
                 }))
                 .TransitionTo(ReservingInventory)
         );
@@ -74,12 +55,11 @@ public class OrderStateMachine : MassTransitStateMachine<OrderState>
             When(InventoryReserved)
                 .PublishAsync(context => context.Init<ProcessPayment>(new
                 {
-                    CorrelationId = context.Saga.CorrelationId,
-                    CustomerId = context.Saga.CustomerId,
-                    Amount = context.Saga.Amount
+                    context.Saga.CorrelationId,
+                    context.Saga.CustomerId,
+                    context.Saga.Amount
                 }))
                 .TransitionTo(ProcessingPayment),
-            
             When(InventoryReservationFailed)
                 .Then(context =>
                 {
@@ -88,8 +68,7 @@ public class OrderStateMachine : MassTransitStateMachine<OrderState>
                 })
                 .PublishAsync(context => context.Init<OrderFailed>(new
                 {
-                    CorrelationId = context.Saga.CorrelationId,
-                    Reason = context.Message.Reason
+                    context.Saga.CorrelationId, context.Message.Reason
                 }))
                 .TransitionTo(Failed)
         );
@@ -97,20 +76,16 @@ public class OrderStateMachine : MassTransitStateMachine<OrderState>
         // Processando pagamento
         During(ProcessingPayment,
             When(PaymentProcessed)
-                .Then(context =>
-                {
-                    context.Saga.PaymentTransactionId = context.Message.TransactionId;
-                })
+                .Then(context => { context.Saga.PaymentTransactionId = context.Message.TransactionId; })
                 .PublishAsync(context => context.Init<CreateOrder>(new
                 {
-                    CorrelationId = context.Saga.CorrelationId,
-                    OrderId = context.Saga.OrderId,
-                    CustomerId = context.Saga.CustomerId,
-                    Amount = context.Saga.Amount,
-                    ProductIds = context.Saga.ProductIds
+                    context.Saga.CorrelationId,
+                    context.Saga.OrderId,
+                    context.Saga.CustomerId,
+                    context.Saga.Amount,
+                    context.Saga.ProductIds
                 }))
                 .TransitionTo(CreatingOrder),
-            
             When(PaymentFailed)
                 .Then(context =>
                 {
@@ -119,8 +94,7 @@ public class OrderStateMachine : MassTransitStateMachine<OrderState>
                 })
                 .PublishAsync(context => context.Init<CompensateInventory>(new
                 {
-                    CorrelationId = context.Saga.CorrelationId,
-                    ProductIds = context.Saga.ProductIds
+                    context.Saga.CorrelationId, context.Saga.ProductIds
                 }))
                 .TransitionTo(Compensating)
         );
@@ -128,16 +102,12 @@ public class OrderStateMachine : MassTransitStateMachine<OrderState>
         // Criando pedido
         During(CreatingOrder,
             When(OrderCreated)
-                .Then(context =>
-                {
-                    context.Saga.CompletedAt = DateTime.UtcNow;
-                })
+                .Then(context => { context.Saga.CompletedAt = DateTime.UtcNow; })
                 .PublishAsync(context => context.Init<OrderCompleted>(new
                 {
-                    CorrelationId = context.Saga.CorrelationId
+                    context.Saga.CorrelationId
                 }))
                 .TransitionTo(Completed),
-            
             When(OrderCreationFailed)
                 .Then(context =>
                 {
@@ -146,10 +116,10 @@ public class OrderStateMachine : MassTransitStateMachine<OrderState>
                 })
                 .PublishAsync(context => context.Init<CompensatePayment>(new
                 {
-                    CorrelationId = context.Saga.CorrelationId,
+                    context.Saga.CorrelationId,
                     TransactionId = context.Saga.PaymentTransactionId,
-                    CustomerId = context.Saga.CustomerId,
-                    Amount = context.Saga.Amount
+                    context.Saga.CustomerId,
+                    context.Saga.Amount
                 }))
                 .TransitionTo(Compensating)
         );
@@ -163,4 +133,22 @@ public class OrderStateMachine : MassTransitStateMachine<OrderState>
 
         SetCompletedWhenFinalized();
     }
+
+    // States
+    public State SubmittingOrder { get; } = null!;
+    public State ReservingInventory { get; } = null!;
+    public State ProcessingPayment { get; } = null!;
+    public State CreatingOrder { get; } = null!;
+    public State Completed { get; } = null!;
+    public State Failed { get; } = null!;
+    public State Compensating { get; } = null!;
+
+    // Events
+    public Event<OrderSubmitted> OrderSubmitted { get; } = null!;
+    public Event<InventoryReserved> InventoryReserved { get; } = null!;
+    public Event<InventoryReservationFailed> InventoryReservationFailed { get; } = null!;
+    public Event<PaymentProcessed> PaymentProcessed { get; } = null!;
+    public Event<PaymentFailed> PaymentFailed { get; } = null!;
+    public Event<OrderCreated> OrderCreated { get; } = null!;
+    public Event<OrderCreationFailed> OrderCreationFailed { get; } = null!;
 }

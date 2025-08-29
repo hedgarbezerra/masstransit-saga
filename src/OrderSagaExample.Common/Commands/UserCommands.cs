@@ -2,8 +2,10 @@ namespace OrderSagaExample.Common.Commands;
 
 public record SendWelcomeEmail
 {
-    public SendWelcomeEmail() { }
-    
+    public SendWelcomeEmail()
+    {
+    }
+
     public SendWelcomeEmail(Guid correlationId, string email, string userName)
     {
         CorrelationId = correlationId;

@@ -1,0 +1,52 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+    <PropertyGroup>
+        <TargetFramework>net8.0</TargetFramework>
+        <Nullable>enable</Nullable>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <DockerDefaultTargetOS>Linux</DockerDefaultTargetOS>
+    </PropertyGroup>
+
+    <ItemGroup>
+
+        <PackageReference Include="AspNetCore.HealthChecks.RabbitMQ" Version="$(AspNetCoreHealthChecksRabbitMQVersion)"/>
+        <PackageReference Include="Microsoft.Extensions.Diagnostics.HealthChecks.EntityFrameworkCore" Version="$(MicrosoftExtensionsDiagnosticsHealthChecksEntityFrameworkCoreVersion)"/>
+        <PackageReference Include="MassTransit" Version="$(MassTransitVersion)"/>
+        <PackageReference Include="MassTransit.RabbitMQ" Version="$(MassTransitVersion)"/>
+        <PackageReference Include="MassTransit.EntityFrameworkCore" Version="$(MassTransitVersion)"/>
+        <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="$(MicrosoftAspNetCoreOpenApiVersion)"/>
+        <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="$(NpgsqlEntityFrameworkCorePostgreSQLVersion)"/>
+        <PackageReference Include="Serilog.Enrichers.AspNetCore.HttpContext" Version="$(SerilogEnrichersAspNetCoreHttpContextVersion)"/>
+        <PackageReference Include="Serilog.Enrichers.Environment" Version="$(SerilogEnrichersEnvironmentVersion)"/>
+        <PackageReference Include="Serilog.Enrichers.MassTransit" Version="$(SerilogEnrichersMassTransitVersion)"/>
+        <PackageReference Include="Serilog.Enrichers.Memory" Version="$(SerilogEnrichersMemoryVersion)"/>
+        <PackageReference Include="Serilog.Enrichers.Process" Version="$(SerilogEnrichersProcessVersion)"/>
+        <PackageReference Include="Serilog.Enrichers.Sensitive" Version="$(SerilogEnrichersSensitiveVersion)"/>
+        <PackageReference Include="Swashbuckle.AspNetCore" Version="$(SwashbuckleAspNetCoreVersion)"/>
+        <PackageReference Include="Serilog.AspNetCore" Version="$(SerilogAspNetCoreVersion)"/>
+        <PackageReference Include="Serilog.Sinks.Console" Version="$(SerilogSinksConsoleVersion)"/>
+        <PackageReference Include="Serilog.Sinks.MSSqlServer" Version="$(SerilogSinksMSSqlServerVersion)"/>
+    </ItemGroup>
+
+    <ItemGroup>
+        <Content Include="..\.dockerignore">
+            <Link>.dockerignore</Link>
+        </Content>
+    </ItemGroup>
+
+    <ItemGroup>
+        <!-- Referências aos novos projetos SagaPattern -->
+        <ProjectReference Include="..\Shared\Common\SagaPattern.Shared.Common.csproj"/>
+        <ProjectReference Include="..\Shared\Core\SagaPattern.Shared.Core.csproj"/>
+        <ProjectReference Include="..\Shared\Infrastructure\SagaPattern.Shared.Infrastructure.csproj"/>
+        <ProjectReference Include="..\Orders\Common\SagaPattern.Orders.Common.csproj"/>
+        <ProjectReference Include="..\Orders\Core\SagaPattern.Orders.Core.csproj"/>
+        <ProjectReference Include="..\Orders\Infrastructure\SagaPattern.Orders.Infrastructure.csproj"/>
+        <ProjectReference Include="..\Orders\Presentation\SagaPattern.Orders.Presentation.csproj"/>
+        <ProjectReference Include="..\Users\Common\SagaPattern.Users.Common.csproj"/>
+        <ProjectReference Include="..\Users\Core\SagaPattern.Users.Core.csproj"/>
+        <ProjectReference Include="..\Users\Infrastructure\SagaPattern.Users.Infrastructure.csproj"/>
+        <ProjectReference Include="..\Users\Presentation\SagaPattern.Users.Presentation.csproj"/>
+    </ItemGroup>
+
+</Project>

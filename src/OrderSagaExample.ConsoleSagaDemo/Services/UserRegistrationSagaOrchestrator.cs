@@ -1,7 +1,6 @@
+using OrderSagaExample.Common.Events;
 using OrderSagaExample.ConsoleSagaDemo.Interfaces;
 using OrderSagaExample.ConsoleSagaDemo.Models;
-using OrderSagaExample.ConsoleSagaDemo.Services;
-using OrderSagaExample.Common.Events;
 
 namespace OrderSagaExample.ConsoleSagaDemo.Services;
 
@@ -22,7 +21,7 @@ public class UserRegistrationSagaOrchestrator : ISagaOrchestrator
     public async Task<UserRegistrationSagaState> StartUserRegistrationAsync(UserRegistrationInitiated request)
     {
         Console.WriteLine($"🚀 Iniciando Saga de Registro de Usuário - CorrelationId: {request.CorrelationId}");
-        
+
         var state = new UserRegistrationSagaState
         {
             CorrelationId = request.CorrelationId,
@@ -53,11 +52,10 @@ public class UserRegistrationSagaOrchestrator : ISagaOrchestrator
     public async Task<UserRegistrationSagaState> ProcessUserCreatedAsync(UserCreated userCreated)
     {
         Console.WriteLine($"📧 Processando UserCreated - CorrelationId: {userCreated.CorrelationId}");
-        
+
         if (!_sagaStates.TryGetValue(userCreated.CorrelationId, out var state))
-        {
-            throw new InvalidOperationException($"Saga state não encontrado para CorrelationId: {userCreated.CorrelationId}");
-        }
+            throw new InvalidOperationException(
+                $"Saga state não encontrado para CorrelationId: {userCreated.CorrelationId}");
 
         state.UserId = userCreated.UserId;
         state.Status = UserRegistrationSagaStatus.AwaitingWelcomeEmail;
@@ -80,11 +78,10 @@ public class UserRegistrationSagaOrchestrator : ISagaOrchestrator
     public async Task<UserRegistrationSagaState> ProcessUserCreationFailedAsync(UserCreationFailed userCreationFailed)
     {
         Console.WriteLine($"❌ Processando UserCreationFailed - CorrelationId: {userCreationFailed.CorrelationId}");
-        
+
         if (!_sagaStates.TryGetValue(userCreationFailed.CorrelationId, out var state))
-        {
-            throw new InvalidOperationException($"Saga state não encontrado para CorrelationId: {userCreationFailed.CorrelationId}");
-        }
+            throw new InvalidOperationException(
+                $"Saga state não encontrado para CorrelationId: {userCreationFailed.CorrelationId}");
 
         state.FailureReason = userCreationFailed.Reason;
         state.Status = UserRegistrationSagaStatus.UserCreationFailed;
@@ -97,11 +94,10 @@ public class UserRegistrationSagaOrchestrator : ISagaOrchestrator
     public async Task<UserRegistrationSagaState> ProcessWelcomeEmailSentAsync(WelcomeEmailSent welcomeEmailSent)
     {
         Console.WriteLine($"📧 Processando WelcomeEmailSent - CorrelationId: {welcomeEmailSent.CorrelationId}");
-        
+
         if (!_sagaStates.TryGetValue(welcomeEmailSent.CorrelationId, out var state))
-        {
-            throw new InvalidOperationException($"Saga state não encontrado para CorrelationId: {welcomeEmailSent.CorrelationId}");
-        }
+            throw new InvalidOperationException(
+                $"Saga state não encontrado para CorrelationId: {welcomeEmailSent.CorrelationId}");
 
         state.Status = UserRegistrationSagaStatus.AwaitingWelcomeOffer;
 
@@ -123,11 +119,10 @@ public class UserRegistrationSagaOrchestrator : ISagaOrchestrator
     public async Task<UserRegistrationSagaState> ProcessWelcomeEmailFailedAsync(WelcomeEmailFailed welcomeEmailFailed)
     {
         Console.WriteLine($"❌ Processando WelcomeEmailFailed - CorrelationId: {welcomeEmailFailed.CorrelationId}");
-        
+
         if (!_sagaStates.TryGetValue(welcomeEmailFailed.CorrelationId, out var state))
-        {
-            throw new InvalidOperationException($"Saga state não encontrado para CorrelationId: {welcomeEmailFailed.CorrelationId}");
-        }
+            throw new InvalidOperationException(
+                $"Saga state não encontrado para CorrelationId: {welcomeEmailFailed.CorrelationId}");
 
         state.FailureReason = welcomeEmailFailed.Reason;
         state.Status = UserRegistrationSagaStatus.EmailFailed;
@@ -139,14 +134,14 @@ public class UserRegistrationSagaOrchestrator : ISagaOrchestrator
         return state;
     }
 
-    public async Task<UserRegistrationSagaState> ProcessWelcomeOfferCreatedAsync(WelcomeOfferCreated welcomeOfferCreated)
+    public async Task<UserRegistrationSagaState> ProcessWelcomeOfferCreatedAsync(
+        WelcomeOfferCreated welcomeOfferCreated)
     {
         Console.WriteLine($"🎁 Processando WelcomeOfferCreated - CorrelationId: {welcomeOfferCreated.CorrelationId}");
-        
+
         if (!_sagaStates.TryGetValue(welcomeOfferCreated.CorrelationId, out var state))
-        {
-            throw new InvalidOperationException($"Saga state não encontrado para CorrelationId: {welcomeOfferCreated.CorrelationId}");
-        }
+            throw new InvalidOperationException(
+                $"Saga state não encontrado para CorrelationId: {welcomeOfferCreated.CorrelationId}");
 
         state.WelcomeOfferId = welcomeOfferCreated.OfferId;
         state.Status = UserRegistrationSagaStatus.Completed;
@@ -156,14 +151,15 @@ public class UserRegistrationSagaOrchestrator : ISagaOrchestrator
         return state;
     }
 
-    public async Task<UserRegistrationSagaState> ProcessWelcomeOfferCreationFailedAsync(WelcomeOfferCreationFailed welcomeOfferCreationFailed)
+    public async Task<UserRegistrationSagaState> ProcessWelcomeOfferCreationFailedAsync(
+        WelcomeOfferCreationFailed welcomeOfferCreationFailed)
     {
-        Console.WriteLine($"❌ Processando WelcomeOfferCreationFailed - CorrelationId: {welcomeOfferCreationFailed.CorrelationId}");
-        
+        Console.WriteLine(
+            $"❌ Processando WelcomeOfferCreationFailed - CorrelationId: {welcomeOfferCreationFailed.CorrelationId}");
+
         if (!_sagaStates.TryGetValue(welcomeOfferCreationFailed.CorrelationId, out var state))
-        {
-            throw new InvalidOperationException($"Saga state não encontrado para CorrelationId: {welcomeOfferCreationFailed.CorrelationId}");
-        }
+            throw new InvalidOperationException(
+                $"Saga state não encontrado para CorrelationId: {welcomeOfferCreationFailed.CorrelationId}");
 
         state.FailureReason = welcomeOfferCreationFailed.Reason;
         state.Status = UserRegistrationSagaStatus.OfferFailed;
@@ -177,18 +173,12 @@ public class UserRegistrationSagaOrchestrator : ISagaOrchestrator
 
     private async Task CompensatePreviousSteps(UserRegistrationSagaState state)
     {
-        Console.WriteLine($"🔄 Iniciando compensação dos passos anteriores...");
-        
+        Console.WriteLine("\ud83d\udd04 Iniciando compensação dos passos anteriores...");
+
         // Compensar na ordem reversa
-        if (state.CompletedSteps.Contains("WelcomeEmail"))
-        {
-            await _welcomeEmailStep.CompensateAsync(state);
-        }
-        
-        if (state.CompletedSteps.Contains("UserCreation"))
-        {
-            await _userCreationStep.CompensateAsync(state);
-        }
+        if (state.CompletedSteps.Contains("WelcomeEmail")) await _welcomeEmailStep.CompensateAsync(state);
+
+        if (state.CompletedSteps.Contains("UserCreation")) await _userCreationStep.CompensateAsync(state);
     }
 
     private async Task SimulateUserCreatedEvent(Guid correlationId, string userId, string email)

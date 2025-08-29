@@ -1,0 +1,125 @@
+<Project>
+    <PropertyGroup>
+        <TargetFramework>net8.0</TargetFramework>
+        <Nullable>enable</Nullable>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <LangVersion>latest</LangVersion>
+    </PropertyGroup>
+
+    <!-- Versões centralizadas dos pacotes NuGet -->
+    <PropertyGroup>
+        <!-- Microsoft -->
+        <MicrosoftEntityFrameworkCoreVersion>8.0.19</MicrosoftEntityFrameworkCoreVersion>
+        <MicrosoftEntityFrameworkCoreSqlServerVersion>8.0.19</MicrosoftEntityFrameworkCoreSqlServerVersion>
+        <MicrosoftEntityFrameworkCoreToolsVersion>8.0.19</MicrosoftEntityFrameworkCoreToolsVersion>
+        <MicrosoftEntityFrameworkCoreAbstractionsVersion>8.0.19</MicrosoftEntityFrameworkCoreAbstractionsVersion>
+        <MicrosoftEntityFrameworkCoreDesignVersion>8.0.19</MicrosoftEntityFrameworkCoreDesignVersion>
+        <MicrosoftExtensionsLoggingVersion>8.0.1</MicrosoftExtensionsLoggingVersion>
+        <MicrosoftExtensionsLoggingAbstractionsVersion>8.0.2</MicrosoftExtensionsLoggingAbstractionsVersion>
+        <MicrosoftExtensionsDependencyInjectionVersion>8.0.2</MicrosoftExtensionsDependencyInjectionVersion>
+        <MicrosoftExtensionsConfigurationVersion>8.0.1</MicrosoftExtensionsConfigurationVersion>
+        <MicrosoftExtensionsConfigurationBinderVersion>8.0.1</MicrosoftExtensionsConfigurationBinderVersion>
+        <MicrosoftExtensionsHostingVersion>8.0.1</MicrosoftExtensionsHostingVersion>
+        <MicrosoftExtensionsIdentityCoreVersion>8.0.19</MicrosoftExtensionsIdentityCoreVersion>
+        <MicrosoftExtensionsDiagnosticsHealthChecksVersion>8.0.0</MicrosoftExtensionsDiagnosticsHealthChecksVersion>
+        <MicrosoftExtensionsDiagnosticsHealthChecksEntityFrameworkCoreVersion>8.0.0</MicrosoftExtensionsDiagnosticsHealthChecksEntityFrameworkCoreVersion>
+        <MicrosoftAspNetCoreOpenApiVersion>8.0.19</MicrosoftAspNetCoreOpenApiVersion>
+        <MicrosoftAspNetCoreVersion>2.2.0</MicrosoftAspNetCoreVersion>
+        <MicrosoftAspNetCoreIdentityEntityFrameworkCoreVersion>8.0.19</MicrosoftAspNetCoreIdentityEntityFrameworkCoreVersion>
+        <MicrosoftAspNetCoreIdentityVersion>2.2.0</MicrosoftAspNetCoreIdentityVersion>
+        <MicrosoftExtensionsOptionsDataAnnotationsVersion>8.0.1</MicrosoftExtensionsOptionsDataAnnotationsVersion>
+        <MicrosoftNETTestSdkVersion>17.10.0</MicrosoftNETTestSdkVersion>
+
+        <!-- MassTransit -->
+        <MassTransitVersion>8.4.1</MassTransitVersion>
+
+        <!-- Testing -->
+        <XUnitVersion>2.8.2</XUnitVersion>
+        <XUnitRunnerVisualstudioVersion>2.8.2</XUnitRunnerVisualstudioVersion>
+        <NSubstituteVersion>5.2.0</NSubstituteVersion>
+        <FluentAssertionsVersion>6.12.1</FluentAssertionsVersion>
+        <MicrosoftEntityFrameworkCoreInMemoryVersion>8.0.19</MicrosoftEntityFrameworkCoreInMemoryVersion>
+
+        <!-- Swagger/OpenAPI -->
+        <SwashbuckleAspNetCoreVersion>6.6.2</SwashbuckleAspNetCoreVersion>
+
+        <!-- Newtonsoft -->
+        <NewtonsoftJsonVersion>13.0.3</NewtonsoftJsonVersion>
+
+        <!-- AutoMapper -->
+        <AutoMapperVersion>13.0.1</AutoMapperVersion>
+        <AutoMapperExtensionsMicrosoftDependencyInjectionVersion>13.0.1</AutoMapperExtensionsMicrosoftDependencyInjectionVersion>
+
+        <!-- FluentValidation -->
+        <FluentValidationVersion>11.9.0</FluentValidationVersion>
+        <FluentValidationAspNetCoreVersion>11.9.0</FluentValidationAspNetCoreVersion>
+
+        <!-- Serilog -->
+        <SerilogVersion>3.1.1</SerilogVersion>
+        <SerilogAspNetCoreVersion>7.0.0</SerilogAspNetCoreVersion>
+        <SerilogSinksConsoleVersion>5.0.0</SerilogSinksConsoleVersion>
+        <SerilogSinksFileVersion>5.0.0</SerilogSinksFileVersion>
+        <SerilogSinksMSSqlServerVersion>6.3.0</SerilogSinksMSSqlServerVersion>
+        <SerilogEnrichersAspNetCoreHttpContextVersion>1.0.1</SerilogEnrichersAspNetCoreHttpContextVersion>
+        <SerilogEnrichersEnvironmentVersion>3.0.1</SerilogEnrichersEnvironmentVersion>
+        <SerilogEnrichersMassTransitVersion>2.0.4</SerilogEnrichersMassTransitVersion>
+        <SerilogEnrichersMemoryVersion>1.0.4</SerilogEnrichersMemoryVersion>
+        <SerilogEnrichersProcessVersion>3.0.0</SerilogEnrichersProcessVersion>
+        <SerilogEnrichersSensitiveVersion>2.1.0</SerilogEnrichersSensitiveVersion>
+
+        <!-- Health Checks -->
+        <AspNetCoreHealthChecksVersion>8.0.2</AspNetCoreHealthChecksVersion>
+        <AspNetCoreHealthChecksEntityFrameworkCoreVersion>8.0.2</AspNetCoreHealthChecksEntityFrameworkCoreVersion>
+        <AspNetCoreHealthChecksRabbitMQVersion>8.0.2</AspNetCoreHealthChecksRabbitMQVersion>
+        <AspNetCoreHealthChecksUIClientVersion>8.0.2</AspNetCoreHealthChecksUIClientVersion>
+        <AspNetCoreHealthChecksSqlServerVersion>8.0.2</AspNetCoreHealthChecksSqlServerVersion>
+
+        <!-- MediatR -->
+        <MediatRVersion>12.2.0</MediatRVersion>
+        <MediatRAspNetCoreVersion>12.2.0</MediatRAspNetCoreVersion>
+
+        <!-- Polly -->
+        <PollyVersion>8.2.1</PollyVersion>
+        <PollyExtensionsHttpVersion>3.0.0</PollyExtensionsHttpVersion>
+
+        <!-- MailKit -->
+        <MailKitVersion>4.13.0</MailKitVersion>
+        <MimeKitVersion>4.13.0</MimeKitVersion>
+
+        <!-- Npgsql -->
+        <NpgsqlEntityFrameworkCorePostgreSQLVersion>8.0.2</NpgsqlEntityFrameworkCorePostgreSQLVersion>
+
+        <!-- Hangfire -->
+        <HangfireVersion>1.8.7</HangfireVersion>
+        <HangfireSqlServerVersion>1.8.7</HangfireSqlServerVersion>
+        <HangfireAspNetCoreVersion>1.8.7</HangfireAspNetCoreVersion>
+
+        <!-- Redis -->
+        <MicrosoftExtensionsCachingStackExchangeRedisVersion>8.0.1</MicrosoftExtensionsCachingStackExchangeRedisVersion>
+
+        <!-- Docker -->
+        <MicrosoftVisualStudioAzureContainersToolsBuildTasksVersion>1.19.5</MicrosoftVisualStudioAzureContainersToolsBuildTasksVersion>
+    </PropertyGroup>
+
+    <!-- Configurações globais de análise de código -->
+    <PropertyGroup>
+        <AnalysisMode>AllEnabledByDefault</AnalysisMode>
+    </PropertyGroup>
+
+    <!-- Configurações de compilação -->
+    <PropertyGroup>
+        <GenerateDocumentationFile>true</GenerateDocumentationFile>
+        <NoWarn>$(NoWarn);1591</NoWarn>
+    </PropertyGroup>
+
+    <!-- Configurações de teste -->
+    <PropertyGroup Condition="$(MSBuildProjectName.EndsWith('.Tests'))">
+        <IsPackable>false</IsPackable>
+        <IsTestProject>true</IsTestProject>
+    </PropertyGroup>
+
+    <!-- Configurações de API -->
+    <PropertyGroup Condition="$(MSBuildProjectName.EndsWith('.Api'))">
+        <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    </PropertyGroup>
+</Project>

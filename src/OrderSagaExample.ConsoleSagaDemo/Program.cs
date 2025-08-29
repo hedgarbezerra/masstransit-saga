@@ -1,13 +1,12 @@
-using OrderSagaExample.ConsoleSagaDemo.Interfaces;
-using OrderSagaExample.ConsoleSagaDemo.Services;
-using OrderSagaExample.ConsoleSagaDemo.Models;
 using OrderSagaExample.Common.Events;
+using OrderSagaExample.ConsoleSagaDemo.Models;
+using OrderSagaExample.ConsoleSagaDemo.Services;
 
 namespace OrderSagaExample.ConsoleSagaDemo;
 
-class Program
+internal class Program
 {
-    static async Task Main(string[] args)
+    private static async Task Main(string[] args)
     {
         Console.WriteLine("🎭 SAGA PATTERN DEMO - Registro de Usuário");
         Console.WriteLine("==========================================");
@@ -17,7 +16,7 @@ class Program
 
         // Cenário 1: Sucesso completo
         await RunSuccessScenario(orchestrator);
-        
+
         Console.WriteLine();
         Console.WriteLine("Press any key to continue...");
         Console.ReadKey();
@@ -25,7 +24,7 @@ class Program
 
         // Cenário 2: Falha na criação do usuário
         await RunUserCreationFailureScenario(orchestrator);
-        
+
         Console.WriteLine();
         Console.WriteLine("Press any key to continue...");
         Console.ReadKey();
@@ -33,7 +32,7 @@ class Program
 
         // Cenário 3: Falha no envio de email
         await RunEmailFailureScenario(orchestrator);
-        
+
         Console.WriteLine();
         Console.WriteLine("Press any key to continue...");
         Console.ReadKey();
@@ -47,7 +46,7 @@ class Program
         Console.ReadKey();
     }
 
-    static async Task RunSuccessScenario(UserRegistrationSagaOrchestrator orchestrator)
+    private static async Task RunSuccessScenario(UserRegistrationSagaOrchestrator orchestrator)
     {
         Console.WriteLine("📋 CENÁRIO 1: Sucesso Completo");
         Console.WriteLine("───────────────────────────────");
@@ -60,13 +59,13 @@ class Program
         );
 
         var result = await orchestrator.StartUserRegistrationAsync(request);
-        
+
         Console.WriteLine();
         Console.WriteLine("📊 RESULTADO:");
         PrintSagaState(result);
     }
 
-    static async Task RunUserCreationFailureScenario(UserRegistrationSagaOrchestrator orchestrator)
+    private static async Task RunUserCreationFailureScenario(UserRegistrationSagaOrchestrator orchestrator)
     {
         Console.WriteLine("📋 CENÁRIO 2: Falha na Criação do Usuário");
         Console.WriteLine("─────────────────────────────────────────");
@@ -79,13 +78,13 @@ class Program
         );
 
         var result = await orchestrator.StartUserRegistrationAsync(request);
-        
+
         Console.WriteLine();
         Console.WriteLine("📊 RESULTADO:");
         PrintSagaState(result);
     }
 
-    static async Task RunEmailFailureScenario(UserRegistrationSagaOrchestrator orchestrator)
+    private static async Task RunEmailFailureScenario(UserRegistrationSagaOrchestrator orchestrator)
     {
         Console.WriteLine("📋 CENÁRIO 3: Falha no Envio de Email");
         Console.WriteLine("─────────────────────────────────────");
@@ -98,13 +97,13 @@ class Program
         );
 
         var result = await orchestrator.StartUserRegistrationAsync(request);
-        
+
         Console.WriteLine();
         Console.WriteLine("📊 RESULTADO:");
         PrintSagaState(result);
     }
 
-    static async Task RunOfferFailureScenario(UserRegistrationSagaOrchestrator orchestrator)
+    private static async Task RunOfferFailureScenario(UserRegistrationSagaOrchestrator orchestrator)
     {
         Console.WriteLine("📋 CENÁRIO 4: Falha na Criação da Oferta");
         Console.WriteLine("─────────────────────────────────────────");
@@ -117,13 +116,13 @@ class Program
         );
 
         var result = await orchestrator.StartUserRegistrationAsync(request);
-        
+
         Console.WriteLine();
         Console.WriteLine("📊 RESULTADO:");
         PrintSagaState(result);
     }
 
-    static void PrintSagaState(UserRegistrationSagaState state)
+    private static void PrintSagaState(UserRegistrationSagaState state)
     {
         Console.WriteLine($"🆔 CorrelationId: {state.CorrelationId}");
         Console.WriteLine($"📧 Email: {state.Email}");
@@ -136,12 +135,12 @@ class Program
         Console.WriteLine($"❌ FailureReason: {state.FailureReason ?? "N/A"}");
         Console.WriteLine($"✅ Passos Concluídos: {string.Join(", ", state.CompletedSteps)}");
         Console.WriteLine($"❌ Passos Falharam: {string.Join(", ", state.FailedSteps)}");
-        
+
         Console.WriteLine();
         Console.WriteLine($"🎯 Status Final: {GetStatusEmoji(state.Status)} {state.Status}");
     }
 
-    static string GetStatusEmoji(UserRegistrationSagaStatus status)
+    private static string GetStatusEmoji(UserRegistrationSagaStatus status)
     {
         return status switch
         {

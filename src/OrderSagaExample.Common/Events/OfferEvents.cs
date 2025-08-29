@@ -2,9 +2,12 @@ namespace OrderSagaExample.Common.Events;
 
 public record OfferCreated
 {
-    public OfferCreated() { }
-    
-    public OfferCreated(Guid correlationId, string offerId, decimal discountPercentage, DateTime validUntil, List<string> applicableProductIds)
+    public OfferCreated()
+    {
+    }
+
+    public OfferCreated(Guid correlationId, string offerId, decimal discountPercentage, DateTime validUntil,
+        List<string> applicableProductIds)
     {
         CorrelationId = correlationId;
         OfferId = offerId;
@@ -22,8 +25,10 @@ public record OfferCreated
 
 public record OfferActivated
 {
-    public OfferActivated() { }
-    
+    public OfferActivated()
+    {
+    }
+
     public OfferActivated(Guid correlationId)
     {
         CorrelationId = correlationId;
@@ -34,8 +39,10 @@ public record OfferActivated
 
 public record OfferExpired
 {
-    public OfferExpired() { }
-    
+    public OfferExpired()
+    {
+    }
+
     public OfferExpired(Guid correlationId)
     {
         CorrelationId = correlationId;
@@ -46,8 +53,10 @@ public record OfferExpired
 
 public record OfferAppliedToOrder
 {
-    public OfferAppliedToOrder() { }
-    
+    public OfferAppliedToOrder()
+    {
+    }
+
     public OfferAppliedToOrder(Guid correlationId, string orderId, decimal discountAmount)
     {
         CorrelationId = correlationId;

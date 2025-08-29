@@ -2,8 +2,6 @@ namespace OrderSagaExample.Common.DTOs.Orders;
 
 public class OrderResponse
 {
-    public OrderResponse() { }
-    
     public Guid OrderId { get; set; }
     public string Status { get; set; } = string.Empty;
     public string Message { get; set; } = string.Empty;
@@ -12,8 +10,6 @@ public class OrderResponse
 
 public class OrderStatusResponse
 {
-    public OrderStatusResponse() { }
-    
     public Guid OrderId { get; set; }
     public string Status { get; set; } = string.Empty;
     public string CustomerName { get; set; } = string.Empty;

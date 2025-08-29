@@ -1,5 +1,5 @@
-using OrderSagaExample.ConsoleSagaDemo.Models;
 using OrderSagaExample.Common.Events;
+using OrderSagaExample.ConsoleSagaDemo.Models;
 
 namespace OrderSagaExample.ConsoleSagaDemo.Interfaces;
 
@@ -11,5 +11,7 @@ public interface ISagaOrchestrator
     Task<UserRegistrationSagaState> ProcessWelcomeEmailSentAsync(WelcomeEmailSent welcomeEmailSent);
     Task<UserRegistrationSagaState> ProcessWelcomeEmailFailedAsync(WelcomeEmailFailed welcomeEmailFailed);
     Task<UserRegistrationSagaState> ProcessWelcomeOfferCreatedAsync(WelcomeOfferCreated welcomeOfferCreated);
-    Task<UserRegistrationSagaState> ProcessWelcomeOfferCreationFailedAsync(WelcomeOfferCreationFailed welcomeOfferCreationFailed);
+
+    Task<UserRegistrationSagaState> ProcessWelcomeOfferCreationFailedAsync(
+        WelcomeOfferCreationFailed welcomeOfferCreationFailed);
 }

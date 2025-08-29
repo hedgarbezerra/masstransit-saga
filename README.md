@@ -1,6 +1,7 @@
 # Order Saga Example - .NET 8
 
-Este projeto demonstra a implementação do padrão Saga usando MassTransit e .NET 8 para gerenciar transações distribuídas em um sistema de processamento de pedidos.
+Este projeto demonstra a implementação do padrão Saga usando MassTransit e .NET 8 para gerenciar transações distribuídas
+em um sistema de processamento de pedidos.
 
 ## 🏗️ Arquitetura
 
@@ -46,6 +47,7 @@ O sistema é composto por:
 4. **OrderCreated** → Pedido completo
 
 ### ⚠️ Em caso de falha:
+
 - Compensação automática em ordem reversa
 - Estado persistido no banco de dados
 - Logs detalhados para auditoria
@@ -85,6 +87,7 @@ dotnet test
 ## 📝 Cenários de Teste
 
 ### Sucesso:
+
 ```json
 {
   "orderId": 1,
@@ -95,6 +98,7 @@ dotnet test
 ```
 
 ### Falha de Inventário:
+
 ```json
 {
   "orderId": 2,
@@ -105,6 +109,7 @@ dotnet test
 ```
 
 ### Falha de Pagamento:
+
 ```json
 {
   "orderId": 3,
@@ -115,6 +120,7 @@ dotnet test
 ```
 
 ### Falha na Criação do Pedido:
+
 ```json
 {
   "orderId": 13,

@@ -4,7 +4,6 @@ namespace OrderSagaExample.Core.Sagas;
 
 public class OfferState : SagaStateMachineInstance
 {
-    public Guid CorrelationId { get; set; }
     public string CurrentState { get; set; }
     public string OfferId { get; set; }
     public decimal DiscountPercentage { get; set; }
@@ -13,4 +12,5 @@ public class OfferState : SagaStateMachineInstance
     public bool IsActive { get; set; }
     public DateTime? CreatedAt { get; set; }
     public DateTime? UpdatedAt { get; set; }
+    public Guid CorrelationId { get; set; }
 }

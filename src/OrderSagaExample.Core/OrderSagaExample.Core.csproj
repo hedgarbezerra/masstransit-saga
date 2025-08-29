@@ -1,28 +1,22 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
-  <PropertyGroup>
-    <TargetFramework>net8.0</TargetFramework>
-    <Nullable>enable</Nullable>
-    <ImplicitUsings>enable</ImplicitUsings>
-  </PropertyGroup>
+    <ItemGroup>
+        <PackageReference Include="Microsoft.Extensions.Logging" Version="$(MicrosoftExtensionsLoggingVersion)"/>
+        <PackageReference Include="MassTransit" Version="$(MassTransitVersion)"/>
+        <PackageReference Include="MassTransit.RabbitMQ" Version="$(MassTransitVersion)"/>
+        <PackageReference Include="MassTransit.Newtonsoft" Version="$(MassTransitVersion)"/>
+        <PackageReference Include="MassTransit.EntityFrameworkCore" Version="$(MassTransitVersion)"/>
+        <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="$(MicrosoftEntityFrameworkCoreSqlServerVersion)"/>
+    </ItemGroup>
 
-  <ItemGroup>
-    <PackageReference Include="Microsoft.Extensions.Logging" Version="8.0.1" />
-    <PackageReference Include="MassTransit" Version="8.4.1" />
-    <PackageReference Include="MassTransit.RabbitMQ" Version="8.4.1" />
-    <PackageReference Include="MassTransit.Newtonsoft" Version="8.4.1" />
-    <PackageReference Include="MassTransit.EntityFrameworkCore" Version="8.4.1" />
-    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="8.0.19" />
-  </ItemGroup>
+    <ItemGroup>
+        <ProjectReference Include="..\OrderSagaExample.Common\OrderSagaExample.Common.csproj"/>
+    </ItemGroup>
 
-  <ItemGroup>
-    <ProjectReference Include="..\OrderSagaExample.Common\OrderSagaExample.Common.csproj" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <Folder Include="Data\Mappings\" />
-    <Folder Include="Migrations\" />
-    <Folder Include="Migrations\Saga\" />
-  </ItemGroup>
+    <ItemGroup>
+        <Folder Include="Data\Mappings\"/>
+        <Folder Include="Migrations\"/>
+        <Folder Include="Migrations\Saga\"/>
+    </ItemGroup>
 
 </Project>
